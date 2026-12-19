@@ -7,7 +7,7 @@ st.title("Quản lý điểm sinh viên")
 
 # 1. Tạo frame
 stt = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-ho_ten = ['Một', 'Bình', 'Chi', 'Dũng', 'Hà', 'Lan', 'Minh', 'Nam', 'Phúc', 'Trang']
+ho_ten = ['An', 'Bình', 'Chi', 'Dũng', 'Hà', 'Lan', 'Minh', 'Nam', 'Phúc', 'Trang']
 chuyen_can = [8.0, 8.5, 7.0, 9.5, 7.5, 6.0, 9.0, 7.0, 8.0, 9.5]
 giua_ky = [7.5, 8.0, 6.5, 9.0, 7.0, 5.5, 8.5, 6.5, 7.0, 9.0]
 cuoi_ky = [8.0, 8.5, 6.5, 9.0, 7.5, 6.0, 8.5, 7.5, 8.0, 9.5]
@@ -21,7 +21,7 @@ bang_diem = pd.DataFrame({
 })
 
 st.subheader("1. Bảng dữ liệu ban đầu")
-st.dataframe(bang_diem, hide_index=True, use_container_width=True)
+st.dataframe(bang_diem, hide_index=True, width="stretch")
 
 # 2. Tính điểm tổng kết
 tong_ket = []
@@ -32,7 +32,7 @@ for i in range(len(ho_ten)):
 
 bang_diem['Tong_ket'] = tong_ket
 st.subheader("2. Điểm tổng kết")
-st.dataframe(bang_diem, hide_index=True, use_container_width=True)
+st.dataframe(bang_diem, hide_index=True, width="stretch")
 
 # 3. Xếp loại sinh viên
 xep_loai = []
@@ -49,7 +49,7 @@ for diem in tong_ket:
 
 bang_diem['Xep_loai'] = xep_loai
 st.subheader("3. Xếp loại")
-st.dataframe(bang_diem, hide_index=True, use_container_width=True)
+st.dataframe(bang_diem, hide_index=True, width="stretch")
 
 # 4. Thống kê
 tong_diem = 0
@@ -74,11 +74,13 @@ for i in range(len(tong_ket)):
         so_sv_dat = so_sv_dat + 1
 
 st.subheader("4. Thống kê")
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Điểm TB", diem_tb)
-c2.metric("Cao nhất", f"{ten_cao_nhat} ({diem_cao_nhat})")
-c3.metric("Thấp nhất", f"{ten_thap_nhat} ({diem_thap_nhat})")
-c4.metric("SV đạt (>= 5)", so_sv_dat)
+hang_1_cot_1, hang_1_cot_2 = st.columns(2)
+hang_2_cot_1, hang_2_cot_2 = st.columns(2)
+
+hang_1_cot_1.metric("Điểm TB", diem_tb)
+hang_1_cot_2.metric("SV đạt (>= 5)", so_sv_dat)
+hang_2_cot_1.metric("Cao nhất", f"{ten_cao_nhat} ({diem_cao_nhat})")
+hang_2_cot_2.metric("Thấp nhất", f"{ten_thap_nhat} ({diem_thap_nhat})")
 
 # 5. Trực quan hóa
 st.subheader("5. Biểu đồ điểm tổng kết")
